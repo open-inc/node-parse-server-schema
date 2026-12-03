@@ -1,6 +1,5 @@
 import fs from "fs";
 import Handlebars from "handlebars";
-import { mkdirp } from "mkdirp";
 import path from "path";
 import { fileURLToPath } from "url";
 import { formatList, LOG_PREFIX } from "../../../helper.js";
@@ -107,7 +106,7 @@ export async function draw(inputPath: string, options: DrawOptions = {}) {
     ? path.resolve(options.output)
     : path.resolve(".", `schema-diagram.${ext}`);
 
-  await mkdirp(path.dirname(outputPath));
+  await fs.promises.mkdir(path.dirname(outputPath), { recursive: true });
 
   const diagramContent = generateMermaid(
     schema,

@@ -119,17 +119,17 @@ export class TypescriptConversion {
       },
     );
 
-    // Load templates from src directory (since .hbs files aren't copied to dist)
+    // Templates are copied next to the compiled code by scripts/copy-templates.js
     const templatePath = path.resolve(
       __dirname,
-      "../../../../src/features/schema/templates/typescript-class.hbs",
+      "../templates/typescript-class.hbs",
     );
     const templateSource = fs.readFileSync(templatePath, "utf-8");
     TypescriptConversion.template = Handlebars.compile(templateSource);
 
     const indexTemplatePath = path.resolve(
       __dirname,
-      "../../../../src/features/schema/templates/typescript-index.hbs",
+      "../templates/typescript-index.hbs",
     );
     const indexTemplateSource = fs.readFileSync(indexTemplatePath, "utf-8");
     TypescriptConversion.indexTemplate =

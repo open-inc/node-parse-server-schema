@@ -1,5 +1,4 @@
 import fs from "fs";
-import { mkdirp } from "mkdirp";
 import path from "path";
 import { formatList, LOG_PREFIX, step } from "../../../helper.js";
 import { Config } from "../../config/index.js";
@@ -67,11 +66,11 @@ export async function down(schemaPath: string, options: DownType = {}) {
   );
 
   if (localSchemaPath.endsWith(".json")) {
-    await mkdirp(path.dirname(localSchemaPath));
+    await fs.promises.mkdir(path.dirname(localSchemaPath), { recursive: true });
 
     fs.writeFileSync(localSchemaPath, JSON.stringify(schema, null, 2) + "\n");
   } else {
-    await mkdirp(localSchemaPath);
+    await fs.promises.mkdir(localSchemaPath, { recursive: true });
 
     for (const { className, fields, classLevelPermissions } of schema) {
       fs.writeFileSync(

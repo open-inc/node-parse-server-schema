@@ -1,5 +1,4 @@
 import fs from "fs";
-import { mkdirp } from "mkdirp";
 import path from "path";
 import { formatList, step } from "../../../helper.js";
 import { Config } from "../../config/index.js";
@@ -123,7 +122,7 @@ export async function typescript(
       `ignore: ${formatList(options.ignore)})`
   );
 
-  await mkdirp(tsPath);
+  await fs.promises.mkdir(tsPath, { recursive: true });
 
   const processedClasses = new Set<string>();
   const allFetchedSchema: SchemaInterface[] = [];
