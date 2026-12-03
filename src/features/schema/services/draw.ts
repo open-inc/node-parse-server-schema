@@ -352,8 +352,16 @@ function generateMermaid(
     }
   }
 
+  // Font size is set only through themeVariables: Mermaid measures each label
+  // with it, so overriding it in CSS afterwards makes text overflow its box.
+  // markdownAutoWrap: false keeps every member on one line; otherwise Mermaid
+  // wraps them at a fixed width that does not scale with the font size.
+  // Edge terminals ("0..*") have a hard-coded 11px font, so size them here.
+  const fontFamily = "Segoe UI, Arial, sans-serif";
+  const terminalFontSize = Math.round(fontSize * 0.75);
+
   const lines = [
-    `%%{init: { 'layout': '${layout}', 'look': '${look}', 'theme': 'base', 'themeVariables': { 'fontSize': '${fontSize}px', 'fontFamily': 'Segoe UI, Arial, sans-serif', 'background': '#070b14', 'primaryColor': '#0f172a', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#334155', 'lineColor': '#38bdf8', 'secondaryColor': '#111827', 'tertiaryColor': '#1f2937' }, 'class': { 'padding': 14, 'textHeight': 24 }, 'themeCSS': '.classTitleText, .label, .edgeLabel, .nodeLabel { font-size: ${fontSize}px !important; } .divider { stroke-width: 1.5px; }' }}%%`,
+    `%%{init: { 'layout': '${layout}', 'look': '${look}', 'theme': 'base', 'markdownAutoWrap': false, 'fontFamily': '${fontFamily}', 'themeVariables': { 'fontSize': '${fontSize}px', 'fontFamily': '${fontFamily}', 'background': '#070b14', 'primaryColor': '#0f172a', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#334155', 'lineColor': '#38bdf8', 'secondaryColor': '#111827', 'tertiaryColor': '#1f2937' }, 'class': { 'padding': 14, 'textHeight': 24 }, 'themeCSS': '.edgeTerminals { font-size: ${terminalFontSize}px; font-family: ${fontFamily}; } .divider { stroke-width: 1.5px; }' }}%%`,
     "classDiagram",
     "  accTitle: Parse Server Schema",
     "  direction TB",
