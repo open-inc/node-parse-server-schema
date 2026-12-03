@@ -1,3 +1,10 @@
+# [5.1.0](https://github.com/open-inc/node-parse-server-schema/compare/v5.0.0...v5.1.0) (2026-12-03)
+
+
+### Features
+
+* Highlight class relations on hover in draw HTML ([d761708](https://github.com/open-inc/node-parse-server-schema/commit/d76170814258216c0da8f1e771b0b537ff442202))
+
 # [5.0.0](https://github.com/open-inc/node-parse-server-schema/compare/v4.1.8...v5.0.0) (2026-12-03)
 
 
