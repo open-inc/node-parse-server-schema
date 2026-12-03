@@ -33,6 +33,20 @@ export async function draw(inputPath: string, options: DrawOptions = {}) {
   let schema = await loadSchema(resolvedInput);
   const originalClassNames = schema.map((s) => s.className);
 
+  // Schemas from `down --prefix` store pointer targets as "{{PREFIX}}Name".
+  // The placeholder is not a real class name and its braces break Mermaid's
+  // class diagram parser, so strip it right away.
+  for (const s of schema) {
+    for (const field of Object.values(s.fields)) {
+      if (
+        (field.type === "Pointer" || field.type === "Relation") &&
+        field.targetClass?.startsWith("{{PREFIX}}")
+      ) {
+        field.targetClass = field.targetClass.replace("{{PREFIX}}", "");
+      }
+    }
+  }
+
   // Apply prefix filter
   if (options.prefix) {
     const prefix = options.prefix;
@@ -302,8 +316,9 @@ function generateMermaid(
         (field.type === "Pointer" || field.type === "Relation") &&
         field.targetClass
       ) {
+        // Mermaid's generic syntax is ~T~ (rendered as <T>)
         classLines.push(
-          `    +${fieldName}${req}: ${field.type}<${field.targetClass}>`
+          `    +${fieldName}${req}: ${field.type}~${field.targetClass}~`
         );
       } else {
         classLines.push(`    +${fieldName}${req}: ${field.type}`);
@@ -317,10 +332,9 @@ function generateMermaid(
       if (field.type !== "Pointer" && field.type !== "Relation") continue;
       if (!field.targetClass) continue;
 
-      const rawTarget = field.targetClass.replace("{{PREFIX}}", "");
-      if (!knownClasses.has(rawTarget)) continue;
+      if (!knownClasses.has(field.targetClass)) continue;
 
-      const targetId = toNodeId(rawTarget);
+      const targetId = toNodeId(field.targetClass);
 
       if (field.type === "Pointer") {
         relationLines.push(`  ${nodeId} --> ${targetId} : ${fieldName}`);
