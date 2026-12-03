@@ -63,6 +63,9 @@
   "bin": {
     "parse-server-schema": "bin/parse-server-schema.js"
   },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "dependencies": {
     "commander": "^15.1.0",
     "dotenv": "^18.0.10",
