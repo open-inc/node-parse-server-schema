@@ -1,3 +1,37 @@
+# [5.0.0](https://github.com/open-inc/node-parse-server-schema/compare/v4.1.8...v5.0.0) (2026-12-03)
+
+
+* feat!: Load .env only in the CLI and drop dotenv ([aa31d95](https://github.com/open-inc/node-parse-server-schema/commit/aa31d95725624dc32eaf1d001a93b626d5113ab5))
+* feat!: Require Node.js >=22.12.0 ([cc33eeb](https://github.com/open-inc/node-parse-server-schema/commit/cc33eebf4f69db285540939a2b51869633bfba18))
+* feat!: Upgrade draw HTML to Mermaid 12 with ELK layout ([63aa668](https://github.com/open-inc/node-parse-server-schema/commit/63aa6685fddc75d047d8288d96f1421683bf16be))
+
+
+### Bug Fixes
+
+* Pin Mermaid version in HTML diagram ([c97ee69](https://github.com/open-inc/node-parse-server-schema/commit/c97ee6901bd20d2c1d7760fad969ee25812b22ec))
+* Strip {{PREFIX}} placeholder from pointer targets in draw ([a48522c](https://github.com/open-inc/node-parse-server-schema/commit/a48522c70edb480627f54298e53b800d44131f0c))
+
+
+### Features
+
+* Export draw from the package entry point ([2a6aa49](https://github.com/open-inc/node-parse-server-schema/commit/2a6aa49031e75b69f0e20572cf821729255bdd2c))
+
+
+### BREAKING CHANGES
+
+* The draw option --default-renderer (defaultRenderer)
+is replaced by --layout elk|dagre (layout) and --look classic|neo (look).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Importing the package (e.g. loadConfig) no longer loads a
+.env file as a side effect. Library users must provide the variables via
+the environment themselves.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Requires Node.js >=22.12.0 (previously no minimum was declared).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 ## [4.1.8](https://github.com/open-inc/node-parse-server-schema/compare/v4.1.7...v4.1.8) (2026-10-16)
 
 
