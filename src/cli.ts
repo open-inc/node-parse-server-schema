@@ -1,5 +1,3 @@
-import "dotenv/config";
-
 import pkg from "../package.json" with { type: "json" };
 
 import { Command } from "commander";
@@ -16,6 +14,14 @@ import {
   type CLI_UpType,
   type TypescriptConversionOptions,
 } from "./features/schema/index.js";
+
+// Load the .env of the current working directory, if there is one.
+// Variables already set in the environment take precedence.
+try {
+  process.loadEnvFile();
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+}
 
 main().catch((error) => {
   console.error("Error: " + error.message);

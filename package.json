@@ -67,7 +67,6 @@
   },
   "dependencies": {
     "commander": "^15.1.0",
-    "dotenv": "^18.0.10",
     "handlebars": "^4.7.10"
   },
   "peerDependencies": {

@@ -188,9 +188,6 @@ importers:
       commander:
         specifier: ^15.1.0
         version: 15.1.0
-      dotenv:
-        specifier: ^18.0.10
-        version: 18.0.10
       handlebars:
         specifier: ^4.7.10
         version: 4.7.10
@@ -216,11 +213,6 @@ packages:
   commander@15.1.0:
     resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
     engines: {node: '>=22.12.0'}
-
-  dotenv@18.0.10:
-    resolution: {integrity: sha512-89FAA1xchzK2mxVWdr5F/0rldwiueXs6zJM86rO66EzekR1iBdiXRthyG+m5GvkJaFH3C2LESzamTkgndmLT2A==}
-    engines: {node: '>=12'}
-    hasBin: true
 
   handlebars@4.7.10:
     resolution: {integrity: sha512-P5VJMVM7qgBn6vjXMw8WG9uVI+ncf2pi72j4de4yz5ZULLj2RGqLYaKOYGsgyrViQ0tePOVlN1tDCCXXtFqXKg==}
@@ -275,8 +267,6 @@ snapshots:
       undici-types: 8.9.0
 
   commander@15.1.0: {}
-
-  dotenv@18.0.10: {}
 
   handlebars@4.7.10:
     dependencies:

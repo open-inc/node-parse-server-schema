@@ -135,7 +135,9 @@ Here's what a valid JSON file looks like:
 
 ### 2. Environment variables
 
-The following variables can be set. By default the package looks for process.env, so takes every .env in cwd into account and uses these information to connect to parse server. The json file is ignored in this scenarion.
+The following variables can be set. The package reads them from process.env and ignores the json file in this scenario.
+
+The CLI (`parse-server-schema`) also loads the `.env` of the current working directory; variables already set in the environment take precedence. When used as a library (e.g. `import { loadConfig } from "@openinc/parse-server-schema"`), no `.env` is loaded: set the variables in the environment yourself.
 
 - PARSE_SERVER_APPLICATION_ID
 - PARSE_SERVER_MASTER_KEY
