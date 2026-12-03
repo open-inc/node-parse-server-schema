@@ -169,11 +169,8 @@ async function main() {
       "Mermaid font size in pixels for the generated diagram",
       "44"
     )
-    .option(
-      "--default-renderer <renderer>",
-      "Class diagram layout engine: dagre-wrapper | dagre-d3 | elk",
-      "elk"
-    )
+    .option("--layout <layout>", "Mermaid layout engine: elk | dagre", "elk")
+    .option("--look <look>", "Mermaid look: classic | neo", "classic")
     .option("--ignore <ignore...>", "Class(es) to ignore")
     .action(async (inputPath: string, options: CLI_DrawType) => {
       await draw(inputPath, {
@@ -182,7 +179,8 @@ async function main() {
         prefix: options.prefix || undefined,
         ignore: options.ignore,
         fontSize: Number.parseInt(String(options.fontSize ?? "44"), 10),
-        defaultRenderer: options.defaultRenderer,
+        layout: options.layout,
+        look: options.look,
       });
     });
 

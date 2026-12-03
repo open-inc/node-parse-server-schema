@@ -4,7 +4,13 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { formatList, LOG_PREFIX } from "../../../helper.js";
 import { getLocalSchema, type SchemaInterface } from "../index.js";
-import type { DrawOptions, DrawRenderer } from "../types/DrawTypes.js";
+import {
+  DRAW_LAYOUTS,
+  DRAW_LOOKS,
+  type DrawLayout,
+  type DrawLook,
+  type DrawOptions,
+} from "../types/DrawTypes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -111,7 +117,8 @@ export async function draw(inputPath: string, options: DrawOptions = {}) {
   const diagramContent = generateMermaid(
     schema,
     options.fontSize ?? 44,
-    options.defaultRenderer ?? "elk"
+    validateChoice("layout", options.layout ?? "elk", DRAW_LAYOUTS),
+    validateChoice("look", options.look ?? "classic", DRAW_LOOKS)
   );
 
   let fileContent: string;
@@ -276,24 +283,24 @@ function toNodeId(className: string): string {
   return /^[^a-zA-Z]/.test(safe) ? `C${safe}` : safe;
 }
 
-function normalizeRenderer(renderer: string): DrawRenderer {
-  if (
-    renderer === "dagre-wrapper" ||
-    renderer === "dagre-d3" ||
-    renderer === "elk"
-  ) {
-    return renderer;
-  }
+function validateChoice<T extends string>(
+  name: string,
+  value: string,
+  allowed: readonly T[]
+): T {
+  if ((allowed as readonly string[]).includes(value)) return value as T;
 
-  return "elk";
+  throw new Error(
+    `Invalid ${name} "${value}". Allowed values: ${allowed.join(", ")}.`
+  );
 }
 
 function generateMermaid(
   schema: SchemaInterface[],
   fontSize: number,
-  defaultRenderer: DrawRenderer
+  layout: DrawLayout,
+  look: DrawLook
 ): string {
-  const renderer = normalizeRenderer(defaultRenderer);
   const sorted = [...schema].sort((a, b) =>
     a.className.localeCompare(b.className)
   );
@@ -346,7 +353,7 @@ function generateMermaid(
   }
 
   const lines = [
-    `%%{init: { 'theme': 'base', 'themeVariables': { 'fontSize': '${fontSize}px', 'fontFamily': 'Segoe UI, Arial, sans-serif', 'background': '#070b14', 'primaryColor': '#0f172a', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#334155', 'lineColor': '#38bdf8', 'secondaryColor': '#111827', 'tertiaryColor': '#1f2937' }, 'class': { 'defaultRenderer': '${renderer}', 'padding': 14, 'textHeight': 24 }, 'themeCSS': '.classTitleText, .label, .edgeLabel, .nodeLabel { font-size: ${fontSize}px !important; } .divider { stroke-width: 1.5px; }' }}%%`,
+    `%%{init: { 'layout': '${layout}', 'look': '${look}', 'theme': 'base', 'themeVariables': { 'fontSize': '${fontSize}px', 'fontFamily': 'Segoe UI, Arial, sans-serif', 'background': '#070b14', 'primaryColor': '#0f172a', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#334155', 'lineColor': '#38bdf8', 'secondaryColor': '#111827', 'tertiaryColor': '#1f2937' }, 'class': { 'padding': 14, 'textHeight': 24 }, 'themeCSS': '.classTitleText, .label, .edgeLabel, .nodeLabel { font-size: ${fontSize}px !important; } .divider { stroke-width: 1.5px; }' }}%%`,
     "classDiagram",
     "  accTitle: Parse Server Schema",
     "  direction TB",

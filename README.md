@@ -55,7 +55,8 @@ The `draw` command supports the following options:
 | `--prefix <prefix>`             | string   | `""`      | Include only classes with this prefix; prefix is stripped in rendered names |
 | `--ignore <ignore...>`          | string[] | `[]`      | Class name(s) to ignore                                                     |
 | `--font-size <px>`              | number   | `44`      | Mermaid font size in pixels                                                 |
-| `--default-renderer <renderer>` | string   | `elk`     | Mermaid class renderer: `dagre-wrapper`, `dagre-d3`, or `elk`               |
+| `--layout <layout>`             | string   | `elk`     | Mermaid layout engine: `elk` or `dagre`                                     |
+| `--look <look>`                 | string   | `classic` | Mermaid look: `classic` or `neo`                                            |
 
 ### Draw examples
 
@@ -72,8 +73,8 @@ parse-server-schema draw ./types --format html --output ./schema-diagram.html
 # Filter classes by prefix and ignore selected classes
 parse-server-schema draw ./types --prefix OD3_ --ignore _User _Session _Role
 
-# Use a specific Mermaid layout renderer
-parse-server-schema draw ./types --format html --default-renderer dagre-wrapper
+# Use the dagre layout and the neo look of Mermaid 12
+parse-server-schema draw ./types --format html --layout dagre --look neo
 ```
 
 ## Configuration
